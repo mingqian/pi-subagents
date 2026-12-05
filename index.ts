@@ -324,11 +324,17 @@ async function buildPiArgs(
 		args.push("--no-tools");
 	}
 
+	const PKG_BASE = path.join("~", ".pi", "agent", "npm", "node_modules");
+	args.push("--extension", path.join(PKG_BASE, "pi-bifrost-provider", "index.ts"));
+	args.push("--extension", path.join(PKG_BASE, "pi-cli-guard", "src", "index.ts"));
+	args.push("--extension", path.join(PKG_BASE, "@nicknisi", "pi-ast-grep", "index.ts"));
+	args.push("--extension", path.join(EXT_BASE, "rtk.ts"));
 	for (const extPath of extensionPaths) {
 		args.push("--extension", extPath);
 	}
 
-	args.push("--models", agent.model);
+	args.push("--provider", "bifrost");
+	args.push("--model", agent.model);
 	args.push("--thinking", agent.thinking);
 	args.push("--append-system-prompt", promptPath);
 
